@@ -4,6 +4,7 @@ import android.content.Context
 import androidx.room.Room
 import com.example.mycontactsapp.data.local.AppDatabase
 import com.example.mycontactsapp.data.local.ContactoDao
+import com.example.mycontactsapp.data.local.PreferenciasApp
 import com.example.mycontactsapp.data.local.UsuarioDao
 import dagger.Module
 import dagger.Provides
@@ -28,4 +29,9 @@ object DatabaseModule {
 
     @Provides
     fun provideUsuarioDao(db: AppDatabase): UsuarioDao = db.usuarioDao()
+
+    @Provides
+    @Singleton
+    fun providePreferenciasApp(@ApplicationContext context: Context): PreferenciasApp =
+        PreferenciasApp(context)
 }
